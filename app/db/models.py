@@ -16,7 +16,6 @@ from sqlalchemy import (
     Integer,
     String,
     Text,
-    TypeDecorator,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
@@ -29,34 +28,9 @@ def _uuid() -> str:
     return str(uuid.uuid4())
 
 
-class EmbeddingVector(TypeDecorator):
-    """Stores embeddings as pgvector Vector on PostgreSQL and JSON array on SQLite."""
-
-    impl = JSON
-    cache_ok = True
-
-    def __init__(self, dim: int = 384) -> None:
-        super().__init__()
-        self.dim = dim
-
-    def load_dialect_impl(self, dialect: Any) -> Any:
-        if dialect.name == "postgresql":
-            return dialect.type_descriptor(Vector(self.dim))
-        return dialect.type_descriptor(JSON())
-
-    def process_bind_param(self, value: Any, dialect: Any) -> Any:
-        if value is None:
-            return None
-        if hasattr(value, "tolist"):
-            value = value.tolist()
-        return [float(x) for x in value]
-
-    def process_result_value(self, value: Any, dialect: Any) -> list[float] | None:
-        if value is None:
-            return None
-        if hasattr(value, "tolist"):
-            return [float(x) for x in value.tolist()]
-        return [float(x) for x in value]
+def embedding_column_type(dim: int = 384) -> Any:
+    """Use pgvector Vector(dim) on PostgreSQL (with cosine_distance) and JSON on SQLite."""
+    return Vector(dim).with_variant(JSON(), "sqlite")
 
 
 class Base(DeclarativeBase):
@@ -132,7 +106,7 @@ class DocumentChunk(Base):
     page_number: Mapped[int | None] = mapped_column(Integer, nullable=True)
     content: Mapped[str] = mapped_column(Text, nullable=False)
     token_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
-    embedding: Mapped[list[float]] = mapped_column(EmbeddingVector(384), nullable=False)
+    embedding: Mapped[list[float]] = mapped_column(embedding_column_type(384), nullable=False)
     metadata_json: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
 

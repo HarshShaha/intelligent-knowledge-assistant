@@ -10,7 +10,7 @@ from typing import Sequence, Union
 import sqlalchemy as sa
 from alembic import op
 
-from app.db.models import EmbeddingVector
+from app.db.models import embedding_column_type
 
 revision: str = "0001_initial_schema"
 down_revision: Union[str, None] = None
@@ -84,7 +84,7 @@ def upgrade() -> None:
         sa.Column("page_number", sa.Integer(), nullable=True),
         sa.Column("content", sa.Text(), nullable=False),
         sa.Column("token_count", sa.Integer(), nullable=False),
-        sa.Column("embedding", EmbeddingVector(384), nullable=False),
+        sa.Column("embedding", embedding_column_type(384), nullable=False),
         sa.Column("metadata_json", sa.JSON(), nullable=False),
         sa.Column("created_at", sa.DateTime(timezone=True), nullable=False),
     )
