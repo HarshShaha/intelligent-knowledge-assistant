@@ -1,0 +1,28 @@
+{
+  "is_example_dataset": true,
+  "label": "EXAMPLE BENCHMARK DATASET (NOT ACTUAL MEASURED PERFORMANCE)",
+  "description": "Sample benchmark questions illustrating the expected evaluation schema. Upload matching reference documents to measure real retrieval and generation metrics.",
+  "samples": [
+    {
+      "question": "What are the key stages of a Retrieval-Augmented Generation pipeline?",
+      "expected_answer": "A RAG pipeline indexes documents by extracting, cleaning, chunking, embedding, and storing vectors, then retrieves relevant chunks for a user query and passes them into a grounded LLM prompt to generate a cited answer.",
+      "relevant_filenames": ["rag_overview.md"],
+      "relevant_pages": [1],
+      "relevant_passage": "document ingestion, chunking, embedding, retrieval, and grounded generation"
+    },
+    {
+      "question": "How does Reciprocal Rank Fusion combine rankings from multiple retrievers?",
+      "expected_answer": "Reciprocal Rank Fusion sums 1 / (k + rank) across ranked lists from different retrievers such as dense vector search and BM25, promoting documents that rank well across multiple signals.",
+      "relevant_filenames": ["rag_overview.md"],
+      "relevant_pages": [1],
+      "relevant_passage": "Reciprocal Rank Fusion (RRF) combines ranked lists using 1 / (k + rank)"
+    },
+    {
+      "question": "Why does cross-encoder reranking improve retrieval precision?",
+      "expected_answer": "A cross-encoder jointly encodes the query and each candidate passage together with full cross-attention, yielding finer relevance scoring than bi-encoder cosine similarity alone.",
+      "relevant_filenames": ["rag_overview.md"],
+      "relevant_pages": [1],
+      "relevant_passage": "Cross-encoder reranking scores query-passage pairs jointly"
+    }
+  ]
+}
