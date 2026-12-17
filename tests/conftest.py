@@ -20,7 +20,7 @@ from app.core.config import get_settings
 from app.db.init_db import init_database
 from app.db.models import Base
 from app.db.repositories import CollectionRepository
-from app.db.session import create_db_engine, get_db
+from app.db.session import create_db_engine, get_db, reset_engine
 from app.embeddings.base import BaseEmbedder
 from app.llm.base import BaseLLMClient, LLMResponse
 from app.retrieval.engine import RetrievalEngine
@@ -138,8 +138,12 @@ def api_client(
     test_reranker: CrossEncoderReranker,
 ) -> TestClient:
     settings = get_settings()
+    orig_db_url = settings.database_url
+    orig_upload_dir = settings.upload_dir
+    settings.database_url = f"sqlite:///{tmp_path / 'lifespan_test.db'}"
     settings.upload_dir = tmp_path / "uploads"
     settings.upload_dir.mkdir(parents=True, exist_ok=True)
+    reset_engine()
 
     app = create_app()
     app.dependency_overrides[get_db] = lambda: db_session
@@ -149,6 +153,11 @@ def api_client(
     )
     app.dependency_overrides[get_optional_llm_client] = lambda: mock_llm
 
-    with TestClient(app) as client:
-        yield client
-    app.dependency_overrides.clear()
+    try:
+        with TestClient(app) as client:
+            yield client
+    finally:
+        app.dependency_overrides.clear()
+        reset_engine()
+        settings.database_url = orig_db_url
+        settings.upload_dir = orig_upload_dir

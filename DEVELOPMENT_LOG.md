@@ -12,6 +12,10 @@
 - **Verified Bugs Fixed During Testing**:
   - Fixed FastAPI 204 DELETE route return annotations (`Response(status_code=204)`) that failed Starlette body assertion.
   - Fixed `BM25Okapi` zero-IDF edge case on 1–2 chunk corpora by clamping positive IDF floor (`max(idf, 0.1)`).
+- **Docker & Local Verification**:
+  - Installed WSL2 (`3.0.5.0`) and Docker Desktop (`4.102.0`) locally and executed `docker compose up --build`.
+  - Verified `ika_postgres` (`pgvector/pgvector:pg16`), `ika_backend` (`rag-backend`), and `ika_frontend` (`rag-frontend`) reached `(healthy)` status on ports `5432`, `8000`, and `8501`.
+  - Verified live `/api/health` (`postgresql+pgvector`), Streamlit `/_stcore/health` (`ok`), document ingestion with `sentence-transformers/all-MiniLM-L6-v2`, and `/api/retrieve` (`hybrid_rrf` against `pgvector`, `34.81 ms`).
 - **Next / Remaining**:
-  - Created and synchronized public GitHub repository (`HarshShaha/intelligent-knowledge-assistant`) with GitHub Actions CI (`pgvector/pgvector:pg16` integration + Pytest).
-  - Optional: Run `docker compose up --build` in an environment with Docker Desktop installed to capture local UI screenshots.
+  - Public GitHub repository (`HarshShaha/intelligent-knowledge-assistant`) synchronized with GitHub Actions CI (`pgvector/pgvector:pg16` integration + Pytest).
+  - Add `LLM_API_KEY` in `.env` (or configure local Ollama) when ready to run live LLM generation and RAGAS evaluation.
