@@ -198,7 +198,7 @@ Services:
    ```
 3. Start the Streamlit frontend in a second terminal:
    ```bash
-   streamlit run app/ui/app.py --server.port 8501
+   streamlit run app/ui/main.py --server.port 8501
    ```
 4. Run automated tests and linter:
    ```bash

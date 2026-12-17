@@ -2,10 +2,17 @@
 
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
 import streamlit as st
 
-from app.ui.api_client import BackendClient
-from app.ui.pages import (
+_PROJECT_ROOT = str(Path(__file__).resolve().parents[2])
+if _PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, _PROJECT_ROOT)
+
+from app.ui.api_client import BackendClient  # noqa: E402
+from app.ui.views import (  # noqa: E402
     about,
     ai_chat,
     dashboard,
