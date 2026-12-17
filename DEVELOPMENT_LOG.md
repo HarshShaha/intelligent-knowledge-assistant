@@ -15,7 +15,7 @@
 - **Docker & Local Verification**:
   - Installed WSL2 (`3.0.5.0`) and Docker Desktop (`4.102.0`) locally and executed `docker compose up --build`.
   - Verified `ika_postgres` (`pgvector/pgvector:pg16`), `ika_backend` (`rag-backend`), and `ika_frontend` (`rag-frontend`) reached `(healthy)` status on ports `5432`, `8000`, and `8501`.
-  - Verified live `/api/health` (`postgresql+pgvector`), Streamlit `/_stcore/health` (`ok`), document ingestion with `sentence-transformers/all-MiniLM-L6-v2`, and `/api/retrieve` (`hybrid_rrf` against `pgvector`, `34.81 ms`).
+  - Fixed Streamlit `app.py` module shadowing & auto-discovered `pages/` directory by moving entrypoint to `app/ui/main.py` and views to `app/ui/views/` (verified live via `streamlit.testing.v1.AppTest` inside `ika_frontend`).
+  - Verified live `/api/health` (`postgresql+pgvector`), Streamlit `/_stcore/health` (`ok`), document ingestion with `sentence-transformers/all-MiniLM-L6-v2`, `/api/retrieve` (`hybrid_rrf` against `pgvector`), and end-to-end `/api/chat` with local Ollama (`llama3.2`) returning grounded `[Source N]` citations.
 - **Next / Remaining**:
   - Public GitHub repository (`HarshShaha/intelligent-knowledge-assistant`) synchronized with GitHub Actions CI (`pgvector/pgvector:pg16` integration + Pytest).
-  - Add `LLM_API_KEY` in `.env` (or configure local Ollama) when ready to run live LLM generation and RAGAS evaluation.

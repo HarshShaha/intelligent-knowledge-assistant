@@ -176,7 +176,8 @@ Launch PostgreSQL (`pgvector/pgvector:pg16`), FastAPI backend (runs `alembic upg
 
 ```bash
 cp .env.example .env
-# Add your LLM_API_KEY in .env (or set LLM_PROVIDER=ollama)
+# Add your LLM_API_KEY in .env (or set LLM_PROVIDER=ollama, OLLAMA_MODEL=llama3.2,
+# and OLLAMA_BASE_URL=http://host.docker.internal:11434/v1 for host Ollama)
 docker compose up --build
 ```
 
